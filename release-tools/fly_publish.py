@@ -251,7 +251,9 @@ def prepare(mode, working):
     require(request["previousIndexSHA256"] == sha(current_raw), "Queue must target exact current index")
     require(next_index["base"] == current["base"] and next_index["updates"][:-1] == current["updates"], "Index must append exactly one update")
     next_record = next_index["updates"][-1]
-    require(next_record["build"] == last["build"] + 1, "Unexpected build number")
+    # Withdrawn test releases must never reuse their previously distributed build numbers.
+    # The verified signed index already enforces strictly increasing release and build numbers.
+    require(next_record["build"] > last["build"], "Unexpected build number")
     require(request["channel"] in {"stable","maintenance"}, "Unknown release channel")
     base = working/"base.zip"
     require(HEX.fullmatch(request["baseSourceSHA256"]) and isinstance(request["baseSourceSize"], int), "Invalid base source info")
