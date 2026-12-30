@@ -4,6 +4,19 @@
 
 Fly brings native iOS development and app management into one carefully designed workspace. Built for a mobile-first workflow, it lets you work on projects, compile native applications, organize IPA files and use your own signing certificates.
 
+## Interface previews
+
+Illustrated mockups based on Fly 2.6.6’s actual interface.
+
+<p align="center">
+  <img src="docs/development.jpg" alt="Fly Development workspace and compiler" width="240">
+  <img src="docs/apps.jpg" alt="Fly Apps browser and search" width="240">
+</p>
+<p align="center">
+  <img src="docs/files.jpg" alt="Fly signed and unsigned IPA files" width="240">
+  <img src="docs/settings.jpg" alt="Fly settings and self updater" width="240">
+</p>
+
 ## Development
 
 - Import supported Xcode projects and native project archives.
