@@ -31,6 +31,12 @@ An iPhone or iPad running a supported iOS or iPadOS version. Native compilation 
 
 The latest builds will be published in this repository's releases. For supported versions of Fly, open Settings → Update Fly to check for and install verified updates.
 
+## Contribute & Support
+
+Thoughtful feedback, bug reports and improvements help this project grow. If you enjoy the app and would like to support its continued development, you can buy NIMA a coffee.
+
+[![Support NIMA](docs/donate.svg)](https://buymeacoffee.com/flyapp)
+
 ## License and acknowledgements
 
 Fly is distributed under the GNU Affero General Public License v3. See [LICENSE](LICENSE) and [NOTICE](NOTICE) for license terms, original copyright notices and third-party acknowledgements.
