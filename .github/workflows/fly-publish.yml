@@ -16,16 +16,13 @@ on:
 permissions:
   contents: read
 
-concurrency:
-  group: fly-release-publisher
-  cancel-in-progress: false
-
 jobs:
   plan:
     runs-on: ubuntu-latest
     outputs:
       mode: ${{ steps.plan.outputs.mode }}
       runner: ${{ steps.plan.outputs.runner }}
+      stable: ${{ steps.plan.outputs.stable }}
     steps:
       - name: Read release request
         id: plan
@@ -52,15 +49,20 @@ jobs:
               mode = request["mode"]
               assert mode in ("verify", "verify-ipa", "publish")
           runner = "ubuntu-latest"
-          if mode == "verify-ipa" or mode == "publish" and request["channel"] == "stable":
+          stable = mode == "publish" and request["channel"] == "stable"
+          if mode == "verify-ipa":
               runner = "xcode-27"
           with open(os.environ["GITHUB_OUTPUT"], "a") as f:
               print("mode=" + mode, file=f)
               print("runner=" + runner, file=f)
+              print("stable=" + str(stable).lower(), file=f)
           PY
   release:
     needs: plan
     runs-on: ${{ needs.plan.outputs.runner }}
+    concurrency:
+      group: ${{ needs.plan.outputs.mode == 'publish' && 'fly-source-publish' || format('fly-verify-{0}', github.run_id) }}
+      cancel-in-progress: false
     timeout-minutes: 180
     permissions:
       contents: write
@@ -78,7 +80,7 @@ jobs:
           gh auth setup-git
           git fetch -q --depth=1 origin "$GITHUB_SHA"
           git checkout -q --detach FETCH_HEAD
-      - name: Verify signature, rebuild source and build IPA for stable releases
+      - name: Verify signature and rebuild source
         shell: bash
         run: |
           set -euo pipefail
@@ -94,3 +96,36 @@ jobs:
           set -euo pipefail
           if [ -f "$RUNNER_TEMP/fly-release/already-published" ]; then exit 0; fi
           python3 release-tools/fly_publish.py publish --work "$RUNNER_TEMP/fly-release"
+
+  ipa:
+    name: Build and attach unsigned IPA
+    needs: [plan, release]
+    if: needs.plan.outputs.stable == 'true'
+    runs-on: xcode-27
+    timeout-minutes: 180
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout approved commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init -q
+          git remote add origin https://github.com/neevmaa/Fly.git
+          gh auth setup-git
+          git fetch -q --depth=1 origin "$GITHUB_SHA"
+          git checkout -q --detach FETCH_HEAD
+      - name: Verify published source and build unsigned IPA
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 release-tools/fly_publish.py build-release-ipa --work "$RUNNER_TEMP/fly-ipa"
+      - name: Attach IPA to existing release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 release-tools/fly_publish.py attach-release-ipa --work "$RUNNER_TEMP/fly-ipa"

@@ -281,7 +281,7 @@ def publish(record, source, patch, ipa, request, next_raw, working):
     notes = working/"notes.md"
     note_text = request.get("releaseNotes","")
     require(isinstance(note_text,str) and len(note_text)<=20000,"Invalid notes")
-    notes.write_text(note_text+"\n\nUpdate in Fly using Settings → Update Fly. The source ZIP is the native project.\n"+("\nThe IPA is unsigned; sign with your own valid certificate and provisioning profile.\n" if ipa else ""))
+    notes.write_text(note_text+"\n\nUpdate in Fly using Settings → Update Fly. The source ZIP is the native project.\n"+("\nThe unsigned IPA is built and attached separately by GitHub Actions. Sign it with your own valid certificate and provisioning profile.\n" if request["channel"]=="stable" else ""))
     assets = [str(source),str(patch)]+([str(ipa)] if ipa else [])
     # No release is published before every asset is uploaded. On any failure
     # leave the signed public index unchanged; a draft can be inspected.
@@ -299,13 +299,76 @@ def publish(record, source, patch, ipa, request, next_raw, working):
     run("git","push","origin","HEAD:main",cwd=ROOT)
     print("Published and verified",tag)
 
+def live_release_target():
+    request = json.loads(REQUEST.read_bytes())
+    require(request["mode"] == "publish" and request["channel"] == "stable",
+            "Only an approved stable release may receive an IPA")
+    approved = verify_index(json.dumps(request["nextIndex"], separators=(",",":")).encode())
+    # Do not depend on the old checkout's index. A maintenance release may
+    # already be live by the time the Mac runner gets scheduled.
+    url = "https://raw.githubusercontent.com/neevmaa/Fly/main/update-feed/index.json"
+    with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent":"Fly-CI/1"}), timeout=60) as response:
+        require(urllib.parse.urlsplit(response.geturl()).hostname == "raw.githubusercontent.com",
+                "Unexpected live feed host")
+        current_raw = response.read(1024*1024 + 1)
+    require(len(current_raw) <= 1024*1024, "Live index exceeds limit")
+    current = verify_index(current_raw)
+    require(current["base"] == approved["base"] and
+            current["updates"][:len(approved["updates"])] == approved["updates"],
+            "Approved release is not active in the signed feed")
+    return request, approved, approved["updates"][-1]
+
+def build_release_ipa(working):
+    request, approved, record = live_release_target()
+    previous = [approved["base"], *approved["updates"]][-2]
+    base = working/"base.zip"
+    previous_source(previous, approved, base, request["baseSourceSHA256"], request["baseSourceSize"])
+    patch = working/patch_name(record)
+    get_asset(record["version"], patch.name, patch, record["sha256"], record["size"])
+    rebuilt = working/"rebuilt.zip"
+    manifest = apply_patch(base, patch, rebuilt, previous, record)
+    source = working/source_name(record)
+    get_asset(record["version"], source.name, source)
+    with zipfile.ZipFile(rebuilt) as a, zipfile.ZipFile(source) as b:
+        pa = "Fly/" if "Fly/NativeBuild.json" in a.namelist() else ""
+        pb = "Fly/" if "Fly/NativeBuild.json" in b.namelist() else ""
+        require({k:v[1] for k,v in file_index(a,pa).items()} ==
+                {k:v[1] for k,v in file_index(b,pb).items()}, "Published source differs from signed update")
+    for p in (base, rebuilt, patch):
+        p.unlink()
+    ipa = working/("Fly-"+record["version"]+"-unsigned.ipa")
+    build_ipa(source, manifest, ipa, working)
+    (working/"ipa-receipt.json").write_text(json.dumps({"record":record,"sha256":file_sha(ipa),
+                                                        "size":ipa.stat().st_size}))
+
+def attach_release_ipa(working):
+    require(os.environ.get("GITHUB_REPOSITORY") == REPO and
+            os.environ.get("GITHUB_REF") == "refs/heads/main", "IPA upload only from main")
+    _, _, record = live_release_target()
+    receipt = json.loads((working/"ipa-receipt.json").read_bytes())
+    require(receipt["record"] == record, "IPA receipt version changed")
+    ipa = working/("Fly-"+record["version"]+"-unsigned.ipa")
+    require(file_sha(ipa) == receipt["sha256"] and ipa.stat().st_size == receipt["size"],
+            "Prepared IPA changed")
+    tag = "v"+record["version"]
+    # No clobber: a previous successful upload is never silently overwritten.
+    run("gh", "release", "upload", tag, str(ipa), "--repo", REPO)
+    get_asset(record["version"], ipa.name, working/"verify-ipa.zip", receipt["sha256"], receipt["size"])
+    print("Attached and verified unsigned IPA:", tag)
+
 def main():
     ap=argparse.ArgumentParser()
-    ap.add_argument("mode",choices=["verify","verify-ipa","prepare","publish"])
+    ap.add_argument("mode",choices=["verify","verify-ipa","prepare","publish","build-release-ipa","attach-release-ipa"])
     ap.add_argument("--work",type=pathlib.Path,required=True)
     args=ap.parse_args()
     args.work=args.work.resolve()
     args.work.mkdir(parents=True,exist_ok=True)
+    if args.mode=="build-release-ipa":
+        build_release_ipa(args.work)
+        return
+    if args.mode=="attach-release-ipa":
+        attach_release_ipa(args.work)
+        return
     if args.mode=="publish":
         # Preparation/build step intentionally runs without GH_TOKEN. Recheck
         # signed index and every staged output before using the job token.
@@ -320,7 +383,7 @@ def main():
             require(path.parent==args.work and file_sha(path)==state["hashes"][name],"Prepared file changed")
         source=files[source_name(record)];patch=files[patch_name(record)]
         ipa=files.get("Fly-"+record["version"]+"-unsigned.ipa")
-        require((ipa is not None)==(request["channel"]=="stable"),"Stable release requires unsigned IPA")
+        require(ipa is None, "The source release must not depend on the IPA build")
         publish(record,source,patch,ipa,request,next_raw,args.work)
         return
     result=prepare(args.mode,args.work)
@@ -329,7 +392,7 @@ def main():
         return
     record,source,patch,manifest,request,next_raw=result
     ipa=None
-    if args.mode=="verify-ipa" or request and request["channel"]=="stable":
+    if args.mode=="verify-ipa":
         ipa=args.work/("Fly-"+record["version"]+"-unsigned.ipa")
         build_ipa(source,manifest,ipa,args.work)
     if request:

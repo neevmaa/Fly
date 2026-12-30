@@ -18,5 +18,6 @@
     "release-queue/pieces/a6e1d11cdc7cbd3b6d69914c82098bb5e1439863243e206eece6a6ca18bca10e-0006.part",
     "release-queue/pieces/a6e1d11cdc7cbd3b6d69914c82098bb5e1439863243e206eece6a6ca18bca10e-0007.part"
   ],
-  "releaseNotes": "### A new update experience\n- A clean, centered status when Fly is up to date; an illuminated update control when a new version is available.\n- The download, compilation and installation stages each show one gently pulsing word.\n- A softly animated cosmic background appears during the update, with the original progress border and installation handoff preserved.\n- Motion pauses when Settings is hidden, and respects Reduce Motion and thermal pressure.\n\nThe signing, compilation and installation workflows are unchanged.\n"
+  "releaseNotes": "### A new update experience\n- A clean, centered status when Fly is up to date; an illuminated update control when a new version is available.\n- The download, compilation and installation stages each show one gently pulsing word.\n- A softly animated cosmic background appears during the update, with the original progress border and installation handoff preserved.\n- Motion pauses when Settings is hidden, and respects Reduce Motion and thermal pressure.\n\nThe signing, compilation and installation workflows are unchanged.\n",
+  "testNonce": "feed-first-2026-12-30T03:20Z"
 }
