@@ -1,0 +1,96 @@
+name: Fly release publisher
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'release-queue/request.json'
+  workflow_dispatch:
+    inputs:
+      check:
+        description: 'Verify the currently published release (no publication)'
+        required: true
+        default: verify
+        type: choice
+        options: [verify, verify-ipa]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fly-release-publisher
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      mode: ${{ steps.plan.outputs.mode }}
+      runner: ${{ steps.plan.outputs.runner }}
+    steps:
+      - name: Read release request
+        id: plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CHECK_MODE: ${{ inputs.check }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REPOSITORY" = neevmaa/Fly
+          test "$GITHUB_REF" = refs/heads/main
+          git init -q
+          git remote add origin https://github.com/neevmaa/Fly.git
+          gh auth setup-git
+          git fetch -q --depth=1 origin "$GITHUB_SHA"
+          git checkout -q --detach FETCH_HEAD
+          python3 - <<'PY'
+          import json, os
+          if os.environ["GITHUB_EVENT_NAME"] == "workflow_dispatch":
+              mode = os.environ["CHECK_MODE"]
+              assert mode in ("verify", "verify-ipa")
+          else:
+              request = json.load(open("release-queue/request.json"))
+              mode = request["mode"]
+              assert mode in ("verify", "verify-ipa", "publish")
+          runner = "ubuntu-latest"
+          if mode == "verify-ipa" or mode == "publish" and request["channel"] == "stable":
+              runner = "xcode-27"
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              print("mode=" + mode, file=f)
+              print("runner=" + runner, file=f)
+          PY
+  release:
+    needs: plan
+    runs-on: ${{ needs.plan.outputs.runner }}
+    timeout-minutes: 180
+    permissions:
+      contents: write
+    env:
+      MODE: ${{ needs.plan.outputs.mode }}
+    steps:
+      - name: Checkout approved commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init -q
+          git remote add origin https://github.com/neevmaa/Fly.git
+          gh auth setup-git
+          git fetch -q --depth=1 origin "$GITHUB_SHA"
+          git checkout -q --detach FETCH_HEAD
+      - name: Verify signature, rebuild source and build IPA for stable releases
+        shell: bash
+        run: |
+          set -euo pipefail
+          mode="$MODE"
+          if [ "$mode" = publish ]; then mode=prepare; fi
+          python3 release-tools/fly_publish.py "$mode" --work "$RUNNER_TEMP/fly-release"
+      - name: Publish verified release and activate signed feed
+        if: needs.plan.outputs.mode == 'publish'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -f "$RUNNER_TEMP/fly-release/already-published" ]; then exit 0; fi
+          python3 release-tools/fly_publish.py publish --work "$RUNNER_TEMP/fly-release"
