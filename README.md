@@ -1,2 +1,38 @@
 # Fly
-Private Fly iOS project and version history
+
+**Develop, build, sign and manage iOS apps directly on your iPhone or iPad.**
+
+Fly brings native iOS development and app management into one carefully designed workspace. Built for a mobile-first workflow, it lets you work on projects, compile native applications, organize IPA files and use your own signing certificates.
+
+## Development
+
+- Import supported Xcode projects and native project archives.
+- Edit Swift projects, compile on-device, and export IPA builds.
+- Reuse eligible incremental build artifacts and inspect concise compiler errors or copy the full build log.
+- Manage persistent projects and versioned updates, with GitHub and Google Drive integration.
+- Use AI-assisted development tools with supported providers.
+
+## Apps & Files
+
+- Browse and search configured app repositories, including apps and games.
+- Import and manage IPA files in a unified library with Signed and Unsigned views.
+- Sign apps using your own certificate and provisioning profile.
+- Manage certificates, signing options, and supported installation methods.
+
+## Designed for iOS
+
+Fly features a refined interface for iPhone and iPad, with minimal outline icons, fluid navigation, responsive progress animations and accessible motion settings.
+
+## Requirements
+
+An iPhone or iPad running a supported iOS or iPadOS version. Native compilation requires a compatible SDK and toolchain. Signing and installation require valid certificates and provisioning where applicable. Only install software you are authorized to use.
+
+## Updates
+
+The latest builds will be published in this repository's releases. For supported versions of Fly, open Settings → Update Fly to check for and install verified updates.
+
+## License and acknowledgements
+
+Fly is distributed under the GNU Affero General Public License v3. See [LICENSE](LICENSE) and [NOTICE](NOTICE) for license terms, original copyright notices and third-party acknowledgements.
+
+**Fly by NIMA** · [TAAW DESIGN](https://www.taawdesign.com)
