@@ -29,7 +29,7 @@ An iPhone or iPad running a supported iOS or iPadOS version. Native compilation 
 
 ## Updates
 
-The latest builds will be published in this repository's releases. For supported versions of Fly, open Settings → Update Fly to check for and install verified updates.
+[Latest release and complete native project source](https://github.com/neevmaa/Fly/releases/latest). Download the content-addressed `base-…zip` release asset for the full buildable project; GitHub’s automatically generated source ZIP contains the repository documentation only. Existing Fly users can use **Settings → Update Fly** to install the signed, verified source update. Fly 2.6.6 transitions future update checks to GitHub.
 
 ## Contribute & Support
 
