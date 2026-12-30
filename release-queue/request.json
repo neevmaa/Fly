@@ -1,22 +1,24 @@
 {
-    "mode": "publish",
-    "channel": "maintenance",
-    "previousIndexSHA256": "82534e1a5b6250d1bc9d9ac368e884639ff140d4957fff16533a30098251a0f6",
-    "nextIndex": {
-        "payload": "eyJzY2hlbWFWZXJzaW9uIjoxLCJidW5kbGVJZGVudGlmaWVyIjoibmVvLmZseSIsImJhc2UiOnsidmVyc2lvbiI6IjIuNi42IiwiYnVpbGQiOjY5LCJzaXplIjoxNjYxNzUwNzMsInNoYTI1NiI6Ijk2MDhjNjlhMjc4MjUyNWMwNWQyMmE3ZDYxOTJjNjhjZWExM2NiMjQxOGRiZmVjYWZlZjExMmRkOWZiZjg2YmEiLCJtYW5pZmVzdFNIQTI1NiI6IjgyZThkNmI2NzNhMGU0NGFkZTgzYWZjNWQzODg5ZDNjNTlmYzIyODA0NDc3MjdjYmU5ZTkzOWJmMmM1NDliYTYifSwidXBkYXRlcyI6W3sidmVyc2lvbiI6IjIuNi43IiwiYnVpbGQiOjcwLCJzaXplIjo0NjY1ODUsInNoYTI1NiI6IjQ3YmJkNTRhYjdiNTA4MTAwZjdhMTVjMjRkOGFlYWYwNzM1OWRiODhlZGIzZWE1MjVjMDU2NDA0YmE2NzE1ODQiLCJtYW5pZmVzdFNIQTI1NiI6ImI4ZDVjMGYxZThmOWY2MzU3ZmU4MGU1ZWM0YWY1NzQ3ODIyOTNkMjllNWQyNGE3MTdkNzQ1NTEyZjllNjg0MWMifSx7InZlcnNpb24iOiIyLjYuOCIsImJ1aWxkIjo3MSwic2l6ZSI6NDk5OTU4LCJzaGEyNTYiOiI0YjYzODk4ZDdlMWRmNmU1OTVjMDdhYjBjMDRkMjY1ZjZiNjgxNWU0ZDY1ZmNiN2NkODU1MjIwNjE0N2Y5ZThjIiwibWFuaWZlc3RTSEEyNTYiOiI3OGE2Y2E4MDM3MWRmNTYxN2U3ZWM4MWVhNDczOWEwZGU5NjYxNmMxMDFkYTk0YTEwMWM0OTcxZmZmOGM1NjUyIn0seyJ2ZXJzaW9uIjoiMi42LjkiLCJidWlsZCI6NzIsInNpemUiOjQ3NTkxOSwic2hhMjU2IjoiNGVjMDM5MzRkNDQxOGU0ZDJjZmRhY2JiMWQ3NDMyZTY3NzViNDAzNTRlNDY5MzdmZjU3ZjViOTI4ZjE2ODY0YSIsIm1hbmlmZXN0U0hBMjU2IjoiYTJmZTVkYzEzYzYwOWRmOGJiYWIzYTM5Yzk2MzZiNTNiNzQxNDM5NzliMmZmZjY5MmJlNDE4MThkYTVjM2RlYyJ9LHsidmVyc2lvbiI6IjIuNy4wIiwiYnVpbGQiOjczLCJzaXplIjo0NzIyNDgsInNoYTI1NiI6ImE2ZTFkMTFjZGM3Y2JkM2I2ZDY5OTE0YzgyMDk4YmI1ZTE0Mzk4NjMyNDNlMjA2ZWVjZTZhNmNhMThiY2ExMGUiLCJtYW5pZmVzdFNIQTI1NiI6ImRjMDY5MDU1Y2RkMjlmYTIyNGQ2ODU0YTI2NDM1MjlhY2MxYmU4N2VjNTg2MDc0NWY2YzNjZDM4MGNkYTRlZDEifSx7InZlcnNpb24iOiIyLjcuMiIsImJ1aWxkIjo3NSwic2l6ZSI6NDc4MTgxLCJzaGEyNTYiOiIxOTNmZTgzMDBkZDU2OTY4ZDBkMmNlNTRlYWZjMTBiYmJjMWNmOTE0MzRjNDJlMjFlOThhNDU1OTE5OWJiZGMxIiwibWFuaWZlc3RTSEEyNTYiOiI1ZmZkNjE2ZDU5OTcwYzU5ZTJkOWU1MWEwMTU5M2I0NmNkOGZkMmViMzFjYmNkZWQ2YjYzYTE2YzNhNGNlMjBlIn1dfQ==",
-        "signature": "Q3M7sX0Oo4LBx+Dfexv5dCUblfF8XSTlA730rCHZzxnbAiIeRXYsJ4Wlr/QKZVsQv+t3cv34KIUXZECVzgOrDA=="
-    },
-    "baseSourceSHA256": "acd630e5b40d680a643295f0b3733acc7eb46fd0f2fccd5312af75b555e4c429",
-    "baseSourceSize": 155799449,
-    "patchParts": [
-        "release-queue/pieces/193fe8300dd56968d0d2ce54eafc10bbbc1cf91434c42e21e98a4559199bbdc1-0000.part",
-        "release-queue/pieces/193fe8300dd56968d0d2ce54eafc10bbbc1cf91434c42e21e98a4559199bbdc1-0001.part",
-        "release-queue/pieces/193fe8300dd56968d0d2ce54eafc10bbbc1cf91434c42e21e98a4559199bbdc1-0002.part",
-        "release-queue/pieces/193fe8300dd56968d0d2ce54eafc10bbbc1cf91434c42e21e98a4559199bbdc1-0003.part",
-        "release-queue/pieces/193fe8300dd56968d0d2ce54eafc10bbbc1cf91434c42e21e98a4559199bbdc1-0004.part",
-        "release-queue/pieces/193fe8300dd56968d0d2ce54eafc10bbbc1cf91434c42e21e98a4559199bbdc1-0005.part",
-        "release-queue/pieces/193fe8300dd56968d0d2ce54eafc10bbbc1cf91434c42e21e98a4559199bbdc1-0006.part",
-        "release-queue/pieces/193fe8300dd56968d0d2ce54eafc10bbbc1cf91434c42e21e98a4559199bbdc1-0007.part"
-    ],
-    "releaseNotes": "Maintenance update for Fly's on-device asset compiler.\n\n- Supports explicit original-rendered PNG and JPEG image sets, preserving original artwork instead of applying template tint.\n- Accepts harmless vector-preservation metadata on verified raster artwork and recognizes PNG/JPEG contents even when a raster filename has the wrong extension.\n- Leaves existing template PNGs, app-icon checks, vector-format restrictions, compilation workflow, signing and installation unchanged.\n"
+  "mode": "publish",
+  "channel": "maintenance",
+  "previousIndexSHA256": "44f775ad1dfbe54fc49149ceb10dad859a8534bc0a683ac2cb9f01bd613f3517",
+  "nextIndex": {
+    "payload": "eyJzY2hlbWFWZXJzaW9uIjoxLCJidW5kbGVJZGVudGlmaWVyIjoibmVvLmZseSIsImJhc2UiOnsidmVyc2lvbiI6IjIuNi42IiwiYnVpbGQiOjY5LCJzaXplIjoxNjYxNzUwNzMsInNoYTI1NiI6Ijk2MDhjNjlhMjc4MjUyNWMwNWQyMmE3ZDYxOTJjNjhjZWExM2NiMjQxOGRiZmVjYWZlZjExMmRkOWZiZjg2YmEiLCJtYW5pZmVzdFNIQTI1NiI6IjgyZThkNmI2NzNhMGU0NGFkZTgzYWZjNWQzODg5ZDNjNTlmYzIyODA0NDc3MjdjYmU5ZTkzOWJmMmM1NDliYTYifSwidXBkYXRlcyI6W3sidmVyc2lvbiI6IjIuNi43IiwiYnVpbGQiOjcwLCJzaXplIjo0NjY1ODUsInNoYTI1NiI6IjQ3YmJkNTRhYjdiNTA4MTAwZjdhMTVjMjRkOGFlYWYwNzM1OWRiODhlZGIzZWE1MjVjMDU2NDA0YmE2NzE1ODQiLCJtYW5pZmVzdFNIQTI1NiI6ImI4ZDVjMGYxZThmOWY2MzU3ZmU4MGU1ZWM0YWY1NzQ3ODIyOTNkMjllNWQyNGE3MTdkNzQ1NTEyZjllNjg0MWMifSx7InZlcnNpb24iOiIyLjYuOCIsImJ1aWxkIjo3MSwic2l6ZSI6NDk5OTU4LCJzaGEyNTYiOiI0YjYzODk4ZDdlMWRmNmU1OTVjMDdhYjBjMDRkMjY1ZjZiNjgxNWU0ZDY1ZmNiN2NkODU1MjIwNjE0N2Y5ZThjIiwibWFuaWZlc3RTSEEyNTYiOiI3OGE2Y2E4MDM3MWRmNTYxN2U3ZWM4MWVhNDczOWEwZGU5NjYxNmMxMDFkYTk0YTEwMWM0OTcxZmZmOGM1NjUyIn0seyJ2ZXJzaW9uIjoiMi42LjkiLCJidWlsZCI6NzIsInNpemUiOjQ3NTkxOSwic2hhMjU2IjoiNGVjMDM5MzRkNDQxOGU0ZDJjZmRhY2JiMWQ3NDMyZTY3NzViNDAzNTRlNDY5MzdmZjU3ZjViOTI4ZjE2ODY0YSIsIm1hbmlmZXN0U0hBMjU2IjoiYTJmZTVkYzEzYzYwOWRmOGJiYWIzYTM5Yzk2MzZiNTNiNzQxNDM5NzliMmZmZjY5MmJlNDE4MThkYTVjM2RlYyJ9LHsidmVyc2lvbiI6IjIuNy4wIiwiYnVpbGQiOjczLCJzaXplIjo0NzIyNDgsInNoYTI1NiI6ImE2ZTFkMTFjZGM3Y2JkM2I2ZDY5OTE0YzgyMDk4YmI1ZTE0Mzk4NjMyNDNlMjA2ZWVjZTZhNmNhMThiY2ExMGUiLCJtYW5pZmVzdFNIQTI1NiI6ImRjMDY5MDU1Y2RkMjlmYTIyNGQ2ODU0YTI2NDM1MjlhY2MxYmU4N2VjNTg2MDc0NWY2YzNjZDM4MGNkYTRlZDEifSx7InZlcnNpb24iOiIyLjcuMiIsImJ1aWxkIjo3NSwic2l6ZSI6NDc4MTgxLCJzaGEyNTYiOiIxOTNmZTgzMDBkZDU2OTY4ZDBkMmNlNTRlYWZjMTBiYmJjMWNmOTE0MzRjNDJlMjFlOThhNDU1OTE5OWJiZGMxIiwibWFuaWZlc3RTSEEyNTYiOiI1ZmZkNjE2ZDU5OTcwYzU5ZTJkOWU1MWEwMTU5M2I0NmNkOGZkMmViMzFjYmNkZWQ2YjYzYTE2YzNhNGNlMjBlIn0seyJ2ZXJzaW9uIjoiMi43LjMiLCJidWlsZCI6NzYsInNpemUiOjYzMDk0Mywic2hhMjU2IjoiMjM2MWNiY2MxZTIwMzZiZWQwMjFjYTQyZDVjOTRhMjY4NWQwOGY0MTg0ODA4NWE3MjU5N2IyYjBiNDUxY2E5ZSIsIm1hbmlmZXN0U0hBMjU2IjoiM2I5MWRiZWYyOWFjZTQyNjYxMDc0Y2Q4MTQ3MTJlYzVmODRlZGJhZTVmZjA1MTlmYjBlZTAxZDJjNDU0MjgxYyJ9XX0=",
+    "signature": "HlHzAsSLzJ6P5yU7P+n4zuuFo+UtYGKumduNbrAjsUWUHBgEhnoAZIIyQ9x62oayMw6mYz/dzrwkauiaJ1uuAA=="
+  },
+  "baseSourceSHA256": "e33d8c18a5d65993c482e90f00ba6fdf5ce9d0d84df6d99ed3da56fbdd4b54ad",
+  "baseSourceSize": 155800043,
+  "patchParts": [
+    "release-queue/pieces/2361cbcc1e2036bed021ca42d5c94a2685d08f41848085a72597b2b0b451ca9e-0000.part",
+    "release-queue/pieces/2361cbcc1e2036bed021ca42d5c94a2685d08f41848085a72597b2b0b451ca9e-0001.part",
+    "release-queue/pieces/2361cbcc1e2036bed021ca42d5c94a2685d08f41848085a72597b2b0b451ca9e-0002.part",
+    "release-queue/pieces/2361cbcc1e2036bed021ca42d5c94a2685d08f41848085a72597b2b0b451ca9e-0003.part",
+    "release-queue/pieces/2361cbcc1e2036bed021ca42d5c94a2685d08f41848085a72597b2b0b451ca9e-0004.part",
+    "release-queue/pieces/2361cbcc1e2036bed021ca42d5c94a2685d08f41848085a72597b2b0b451ca9e-0005.part",
+    "release-queue/pieces/2361cbcc1e2036bed021ca42d5c94a2685d08f41848085a72597b2b0b451ca9e-0006.part",
+    "release-queue/pieces/2361cbcc1e2036bed021ca42d5c94a2685d08f41848085a72597b2b0b451ca9e-0007.part",
+    "release-queue/pieces/2361cbcc1e2036bed021ca42d5c94a2685d08f41848085a72597b2b0b451ca9e-0008.part",
+    "release-queue/pieces/2361cbcc1e2036bed021ca42d5c94a2685d08f41848085a72597b2b0b451ca9e-0009.part"
+  ],
+  "releaseNotes": "Fly 2.7.3 improves project synchronization, artwork, and the Development interface.\n\n- Detect build-number-only updates and highlight the current version in yellow, including when a linked Drive project's marketing version is unchanged.\n- Refresh project artwork when source updates sync, prefer the declared dark icon for project previews, and repair already-synced stale icons with Sync Now.\n- Preserve validated compiler and linker caches for compatible asset-only updates rather than recompiling unchanged code; source, dependencies, SDK, and compiler changes still invalidate the appropriate outputs.\n- Balance the project card divider spacing and use the divider itself for real compilation progress. Successful builds no longer add status or log controls to the card.\n- Keep compilation diagnostics in a native sheet opened from a compact warning icon; Copy Log remains available for failed or interrupted builds.\n\nThe existing signing and installation behavior is unchanged.\n"
 }
