@@ -328,7 +328,7 @@ def publish(record, source, patch, ipa, request, next_raw, working):
         cmd = ["gh","release","create",tag,*assets,"--repo",REPO,"--target",os.environ["GITHUB_SHA"],"--draft","--title","Fly "+record["version"],"--notes-file",str(notes)]
         if request["channel"]=="maintenance": cmd+=["--prerelease","--latest=false"]
         run(*cmd)
-        run("gh","release","edit",tag,"--repo",REPO,"--draft=false", "--latest=false" if request["channel"]=="maintenance" else "--latest=true")
+        run("gh","release","edit",tag,"--repo",REPO,"--draft=false", "--latest=false" if request["channel"]=="maintenance" or request.get("makeLatest") is False else "--latest=true")
     for path in [source,patch]+([ipa] if ipa else []):
         get_asset(record["version"],path.name,working/"verify.zip",file_sha(path),path.stat().st_size)
         (working/"verify.zip").unlink()
