@@ -20,5 +20,9 @@
     "release-queue/pieces/6e7e2e4cfabbae631f4b6e1ff0d646550a049e2b89c554429800506b03db0418-0008.part",
     "release-queue/pieces/6e7e2e4cfabbae631f4b6e1ff0d646550a049e2b89c554429800506b03db0418-0009.part"
   ],
-  "releaseNotes": "## Fly 2.7.6\n\n- Project Sync in Dev Settings now supports Automatic and Manual refresh for linked Google Drive and GitHub imports independently of Fly's own update checks.\n- Compact project cards place sync and upload controls below the version, with a continuous white perimeter light during synchronization.\n- Development actions use consistent, subtle haptic feedback.\n- Restored independent circular download controls on Apps cards and live download progress.\n- Installation lights use a continuous phase; native prompt dismissal now closes the pending installation preview without interrupting confirmed transfers.\n\nSource and update patch validated. On-device verification pending.\n"
+  "releaseNotes": "## Fly 2.7.6\n\n- Project Sync in Dev Settings now supports Automatic and Manual refresh for linked Google Drive and GitHub imports independently of Fly's own update checks.\n- Compact project cards place sync and upload controls below the version, with a continuous white perimeter light during synchronization.\n- Development actions use consistent, subtle haptic feedback.\n- Restored independent circular download controls on Apps cards and live download progress.\n- Installation lights use a continuous phase; native prompt dismissal now closes the pending installation preview without interrupting confirmed transfers.\n\nSource and update patch validated. On-device verification pending.\n",
+  "resumeDraft": {
+    "releaseID": 504932516,
+    "targetCommit": "6b3d3dd154df861b0a0327385bdae26539275254"
+  }
 }

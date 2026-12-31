@@ -287,10 +287,48 @@ def publish(record, source, patch, ipa, request, next_raw, working):
     assets = [str(source),str(patch)]+([str(ipa)] if ipa else [])
     # No release is published before every asset is uploaded. On any failure
     # leave the signed public index unchanged; a draft can be inspected.
-    cmd = ["gh","release","create",tag,*assets,"--repo",REPO,"--target",os.environ["GITHUB_SHA"],"--draft","--title","Fly "+record["version"],"--notes-file",str(notes)]
-    if request["channel"]=="maintenance": cmd+=["--prerelease","--latest=false"]
-    run(*cmd)
-    run("gh","release","edit",tag,"--repo",REPO,"--draft=false", "--latest=false" if request["channel"]=="maintenance" else "--latest=true")
+    # Recover only a specifically identified, previously approved draft.
+    # A transient GitHub publish failure must not create a duplicate or
+    # replace assets. Check every stored byte before activating that draft.
+    resume = request.get("resumeDraft")
+    if resume is not None:
+        require(isinstance(resume,dict) and type(resume.get("releaseID")) is int and
+                resume["releaseID"] > 0 and re.fullmatch(r"[0-9a-f]{40}",resume.get("targetCommit","")),
+                "Invalid draft recovery target")
+        endpoint = f"repos/{REPO}/releases/{resume['releaseID']}"
+        draft = json.loads(subprocess.check_output(["gh","api",endpoint]))
+        require(draft["id"] == resume["releaseID"] and draft["tag_name"] == tag and draft["draft"] is True and
+                draft["target_commitish"] == resume["targetCommit"] and draft["name"] == "Fly "+record["version"],
+                "Existing draft does not match the approved release")
+        expected = {p.name:p for p in (source,patch)}
+        require(len(draft["assets"]) == len(expected) and {a["name"] for a in draft["assets"]} == set(expected),
+                "Existing draft asset list differs")
+        for asset in draft["assets"]:
+            name=asset["name"]
+            stored=working/("existing-"+name)
+            with stored.open("wb") as out:
+                run("gh","api",f"repos/{REPO}/releases/assets/{asset['id']}",
+                    "-H","Accept: application/octet-stream",stdout=out)
+            require(stored.stat().st_size == asset["size"],"Draft asset size differs")
+            if name == patch.name:
+                require(file_sha(stored) == record["sha256"] and stored.stat().st_size == record["size"],
+                        "Draft patch failed signature digest")
+            else:
+                with zipfile.ZipFile(source) as a, zipfile.ZipFile(stored) as b:
+                    pa = "Fly/" if "Fly/NativeBuild.json" in a.namelist() else ""
+                    pb = "Fly/" if "Fly/NativeBuild.json" in b.namelist() else ""
+                    require({k:v[1] for k,v in file_index(a,pa).items()} ==
+                            {k:v[1] for k,v in file_index(b,pb).items()},"Draft source differs")
+                # Keep the original verified draft bytes, including ZIP
+                # metadata, for the normal post-publication download check.
+                stored.replace(source)
+        run("gh","api","--method","PATCH",endpoint,"-F","draft=false","-f","make_latest=false",
+            "--jq",".html_url")
+    else:
+        cmd = ["gh","release","create",tag,*assets,"--repo",REPO,"--target",os.environ["GITHUB_SHA"],"--draft","--title","Fly "+record["version"],"--notes-file",str(notes)]
+        if request["channel"]=="maintenance": cmd+=["--prerelease","--latest=false"]
+        run(*cmd)
+        run("gh","release","edit",tag,"--repo",REPO,"--draft=false", "--latest=false" if request["channel"]=="maintenance" else "--latest=true")
     for path in [source,patch]+([ipa] if ipa else []):
         get_asset(record["version"],path.name,working/"verify.zip",file_sha(path),path.stat().st_size)
         (working/"verify.zip").unlink()
